@@ -1,4 +1,4 @@
-# Oxy marketing demo
+# Oxy sample repo: Youtube Analytics
 
 ## Basic setup
 
