@@ -1,0 +1,2 @@
+-- youtube_filtered
+CREATE TABLE 'youtube_filtered' ("month" DATE, "brand_rollup" VARCHAR, "channel_name" VARCHAR, "video_title" VARCHAR, "video_id" VARCHAR, "publish_date" TIMESTAMP, "total_views" DOUBLE, "total_minutes" DOUBLE);

@@ -6,6 +6,7 @@
 - Clone this repository with `git clone git@github.com:oxy-hq/oxy-customer-demo.git`
 - Set the `OPENAI_API_KEY` environment variable within your `~/.zshrc` file
 - Run `oxy serve` to start the demo server from within the repo root directory
+- Run `oxy build` to rebuild the embeddings
 - Open `http://localhost:3000` in your browser
 - Agent demo:
   - Select `sql-executor` as agent

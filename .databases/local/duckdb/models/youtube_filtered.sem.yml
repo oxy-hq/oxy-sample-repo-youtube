@@ -1,0 +1,35 @@
+table: youtube_filtered.csv
+database: local
+dimensions:
+- name: month
+  sample:
+  - 2025-01-01
+  type: DATE
+- name: brand_rollup
+  sample:
+  - Desiccate
+  type: VARCHAR
+- name: channel_name
+  sample:
+  - Unhindered
+  type: VARCHAR
+- name: video_title
+  sample:
+  - Best Tech Highlights
+  type: VARCHAR
+- name: video_id
+  sample:
+  - Wj01QyNG
+  type: VARCHAR
+- name: publish_date
+  sample:
+  - 2021-11-11T00:00:00
+  type: TIMESTAMP
+- name: total_views
+  sample:
+  - '536057.0'
+  type: DOUBLE
+- name: total_minutes
+  sample:
+  - '1164628.6329666665'
+  type: DOUBLE
