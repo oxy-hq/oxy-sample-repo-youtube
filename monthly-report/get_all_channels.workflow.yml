@@ -1,0 +1,22 @@
+variables:
+  brand_rollup: "Anisopodal"
+
+tasks:
+  - name: get_all_channels
+    type: agent
+    agent_ref: sql-generator.agent.yml
+    prompt: |
+      Get all distinct channel_name values where brand_rollup = "{{ brand_rollup }}". Order these in descending order by sum of total_views.
+    cache:
+      enabled: true
+      path: outputs/cache/distinct_channels_{{ brand_rollup }}.sql
+  - name: execute_all_channels
+    type: execute_sql
+    sql_query: "{{ get_all_channels }}"
+    database: local
+
+tests:
+  - type: consistency
+    n: 25
+    task_ref: execute_all_channels
+    task_description: Get all channels for a specific brand rollup.

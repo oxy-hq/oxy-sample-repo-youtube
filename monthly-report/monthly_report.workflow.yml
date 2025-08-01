@@ -1,0 +1,58 @@
+tasks:
+  # Get brand rollups to loop over
+  - name: get_all_brand_rollups
+    type: workflow
+    src: monthly-report/get_all_brand_rollups.workflow.yml
+
+  # Loop over every brand
+  - name: loop_brand_rollup
+    type: loop_sequential
+    values: "{{ get_all_brand_rollups.execute_all_brand_rollups.brand_rollup }}"
+    concurrency: 10
+    tasks:
+      # GENERATE REPORT DATA: brand-level views, minutes, mom
+      - name: brand_views_minutes_mom
+        type: workflow
+        src: monthly-report/brand_views_minutes_mom.workflow.yml
+        variables:
+          brand_rollup: "{{ loop_brand_rollup.value }}"
+
+      # Get every channel for this brand
+      - name: get_all_channels
+        type: workflow
+        src: monthly-report/get_all_channels.workflow.yml
+        variables:
+          brand_rollup: "{{ loop_brand_rollup.value }}"
+
+      # Loop over every channel
+      - name: loop_channels
+        type: loop_sequential
+        values: "{{ get_all_channels.execute_all_channels.channel_name }}"
+        concurrency: 10
+        tasks:
+          - name: channel_views_minutes_mom
+            type: workflow
+            src: monthly-report/channel_views_minutes_mom.workflow.yml
+            variables:
+              channel: "{{ loop_channels.value }}"
+
+  - name: final_formatter
+    type: formatter
+    template: |
+      Hello all!
+      You can find the January ‘25 YouTube Nuggets by rollup and channel below. Please reach out if you have any questions!
+      {% for brand_rollup in loop_brand_rollup %}
+      {{ brand_rollup.brand_views_minutes_mom.brand_level_formatter }}
+      {% for channel in brand_rollup.loop_channels %} 
+      {{ channel.channel_views_minutes_mom.channel_level_formatter }}
+      {% endfor %}
+      {% endfor %}
+    export:
+      path: outputs/report.md
+      format: txt
+
+tests:
+  - type: consistency
+    n: 10
+    task_ref: loop_brand_rollup.views_mom_minutes_workflow
+    task_description: Get views, minutes, month over month views for a specific brand rollup.

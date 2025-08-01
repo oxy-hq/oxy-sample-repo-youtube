@@ -1,0 +1,148 @@
+[2025-02-21T23:43:12Z ERROR onyx ] Invalid configuration:
+File not found: "/Users/robertyi/repos/paramount-demo/source_queries/monthly-report-nondeterministic.workflow.yml"
+[2025-02-22T00:12:32Z ERROR onyx::connector ] Failed to prepare DuckDB statement: Binder Error: Referenced column "Avatar: The Last Airbender" not found in FROM clause!
+Candidate bindings: "paramount_youtube_filtered.video_id"
+LINE 10:   WHERE channel_name = "Avatar: The Last Airbender"
+                                ^
+[2025-02-22T00:12:32Z ERROR onyx ] Runtime error:
+Failed to prepare DuckDB statement: Binder Error: Referenced column "Avatar: The Last Airbender" not found in FROM clause!
+Candidate bindings: "paramount_youtube_filtered.video_id"
+LINE 10:   WHERE channel_name = "Avatar: The Last Airbender"
+                                ^
+[2025-02-22T00:14:00Z ERROR onyx::connector ] Failed to prepare DuckDB statement: Binder Error: Referenced column "Avatar: The Last Airbender" not found in FROM clause!
+Candidate bindings: "p.video_id"
+LINE 10:   WHERE p.channel_name = "Avatar: The Last Airbender"
+                                  ^
+[2025-02-22T00:14:00Z ERROR onyx ] Runtime error:
+Failed to prepare DuckDB statement: Binder Error: Referenced column "Avatar: The Last Airbender" not found in FROM clause!
+Candidate bindings: "p.video_id"
+LINE 10:   WHERE p.channel_name = "Avatar: The Last Airbender"
+                                  ^
+[2025-02-22T00:16:05Z DEBUG onyx::connector ] Query results: [RecordBatch { schema: Schema { fields: [Field { name: "month", data_type: Date32, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: "views", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: "minutes", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: "MoM_views", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: "MoM_minutes", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} }, columns: [PrimitiveArray<Date32>
+[
+  2025-01-01,
+], PrimitiveArray<Float64>
+[
+  22909252.0,
+], PrimitiveArray<Float64>
+[
+  101109054.97673334,
+], PrimitiveArray<Float64>
+[
+  -0.18000000000000005,
+], PrimitiveArray<Float64>
+[
+  -0.20999999999999996,
+]], row_count: 1 }]
+[2025-02-22T00:16:05Z DEBUG onyx::connector ] Schema: Schema { fields: [Field { name: "month", data_type: Date32, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: "views", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: "minutes", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: "MoM_views", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: "MoM_minutes", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} }
+[2025-02-22T00:16:05Z DEBUG onyx::ai::utils ] Displayed columns: ["month", "views", "minutes", "MoM_views", "…"]
+[2025-02-22T00:16:10Z DEBUG onyx::connector ] Query results: [RecordBatch { schema: Schema { fields: [Field { name: "month", data_type: Date32, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: "views", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: "minutes", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: "MoM_views", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: "MoM_minutes", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} }, columns: [PrimitiveArray<Date32>
+[
+  2025-01-01,
+], PrimitiveArray<Float64>
+[
+  22909252.0,
+], PrimitiveArray<Float64>
+[
+  101109054.97673333,
+], PrimitiveArray<Float64>
+[
+  -0.18000000000000005,
+], PrimitiveArray<Float64>
+[
+  -0.20999999999999996,
+]], row_count: 1 }]
+[2025-02-22T00:16:10Z DEBUG onyx::connector ] Schema: Schema { fields: [Field { name: "month", data_type: Date32, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: "views", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: "minutes", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: "MoM_views", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: "MoM_minutes", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} }
+[2025-02-22T00:16:10Z DEBUG onyx::ai::utils ] Displayed columns: ["month", "views", "minutes", "MoM_views", "MoM_minutes"]
+[2025-02-22T00:16:12Z DEBUG onyx::connector ] Query results: [RecordBatch { schema: Schema { fields: [Field { name: "month", data_type: Date32, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: "views", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: "minutes", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: "MoM_views", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: "MoM_minutes", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} }, columns: [PrimitiveArray<Date32>
+[
+  2025-01-01,
+], PrimitiveArray<Float64>
+[
+  22909252.0,
+], PrimitiveArray<Float64>
+[
+  101109054.97673333,
+], PrimitiveArray<Float64>
+[
+  -0.18000000000000005,
+], PrimitiveArray<Float64>
+[
+  -0.20999999999999996,
+]], row_count: 1 }]
+[2025-02-22T00:16:12Z DEBUG onyx::connector ] Schema: Schema { fields: [Field { name: "month", data_type: Date32, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: "views", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: "minutes", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: "MoM_views", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: "MoM_minutes", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} }
+[2025-02-22T00:16:12Z DEBUG onyx::ai::utils ] Displayed columns: ["month", "views", "minutes", "MoM_views", "MoM_minutes"]
+[2025-02-22T00:16:12Z DEBUG onyx::connector ] Query results: [RecordBatch { schema: Schema { fields: [Field { name: "month", data_type: Date32, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: "views", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: "minutes", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: "MoM_views", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: "MoM_minutes", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} }, columns: [PrimitiveArray<Date32>
+[
+  2025-01-01,
+], PrimitiveArray<Float64>
+[
+  22909252.0,
+], PrimitiveArray<Float64>
+[
+  101109054.97673333,
+], PrimitiveArray<Float64>
+[
+  -0.18000000000000005,
+], PrimitiveArray<Float64>
+[
+  -0.20999999999999996,
+]], row_count: 1 }]
+[2025-02-22T00:16:12Z DEBUG onyx::connector ] Schema: Schema { fields: [Field { name: "month", data_type: Date32, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: "views", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: "minutes", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: "MoM_views", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: "MoM_minutes", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} }
+[2025-02-22T00:16:12Z DEBUG onyx::ai::utils ] Displayed columns: ["month", "views", "minutes", "MoM_views", "MoM_minutes"]
+[2025-02-22T00:16:13Z DEBUG onyx::connector ] Query results: [RecordBatch { schema: Schema { fields: [Field { name: "month", data_type: Date32, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: "views", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: "minutes", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: "MoM_views", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: "MoM_minutes", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} }, columns: [PrimitiveArray<Date32>
+[
+  2025-01-01,
+], PrimitiveArray<Float64>
+[
+  22909252.0,
+], PrimitiveArray<Float64>
+[
+  101109054.97673333,
+], PrimitiveArray<Float64>
+[
+  -0.18000000000000005,
+], PrimitiveArray<Float64>
+[
+  -0.20999999999999996,
+]], row_count: 1 }]
+[2025-02-22T00:16:13Z DEBUG onyx::connector ] Schema: Schema { fields: [Field { name: "month", data_type: Date32, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: "views", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: "minutes", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: "MoM_views", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: "MoM_minutes", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} }
+[2025-02-22T00:16:13Z DEBUG onyx::ai::utils ] Displayed columns: ["month", "views", "minutes", "MoM_views", "MoM_minutes"]
+[2025-02-22T00:16:13Z DEBUG onyx::connector ] Query results: [RecordBatch { schema: Schema { fields: [Field { name: "month", data_type: Date32, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: "views", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: "minutes", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: "MoM_views", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: "MoM_minutes", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} }, columns: [PrimitiveArray<Date32>
+[
+  2025-01-01,
+], PrimitiveArray<Float64>
+[
+  22909252.0,
+], PrimitiveArray<Float64>
+[
+  101109054.97673334,
+], PrimitiveArray<Float64>
+[
+  -0.18000000000000005,
+], PrimitiveArray<Float64>
+[
+  -0.20999999999999996,
+]], row_count: 1 }]
+[2025-02-22T00:16:13Z DEBUG onyx::connector ] Schema: Schema { fields: [Field { name: "month", data_type: Date32, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: "views", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: "minutes", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: "MoM_views", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: "MoM_minutes", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} }
+[2025-02-22T00:16:13Z DEBUG onyx::ai::utils ] Displayed columns: ["month", "views", "minutes", "MoM_views", "MoM_minutes"]
+[2025-02-22T00:16:14Z DEBUG onyx::connector ] Query results: [RecordBatch { schema: Schema { fields: [Field { name: "month", data_type: Date32, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: "views", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: "minutes", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: "MoM_views", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: "MoM_minutes", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} }, columns: [PrimitiveArray<Date32>
+[
+  2025-01-01,
+], PrimitiveArray<Float64>
+[
+  22909252.0,
+], PrimitiveArray<Float64>
+[
+  101109054.97673333,
+], PrimitiveArray<Float64>
+[
+  -0.18000000000000005,
+], PrimitiveArray<Float64>
+[
+  -0.20999999999999996,
+]], row_count: 1 }]
+[2025-02-22T00:16:14Z DEBUG onyx::connector ] Schema: Schema { fields: [Field { name: "month", data_type: Date32, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: "views", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: "minutes", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: "MoM_views", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: "MoM_minutes", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} }
+[2025-02-22T00:16:14Z DEBUG onyx::ai::utils ] Displayed columns: ["month", "views", "minutes", "MoM_views", "MoM_minutes"]
+[2025-02-25T22:59:23Z ERROR onyx ] Invalid configuration:
+File not found: "/Users/robertyi/repos/paramount-demo/source_queries/monthly-report-nondeterministic.workflow.yml"

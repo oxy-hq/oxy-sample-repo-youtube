@@ -1,0 +1,25 @@
+dimensions:
+- name: publish_date
+  targets:
+  - local.duckdb.youtube_filtered.publish_date
+- name: video_id
+  targets:
+  - local.duckdb.youtube_filtered.video_id
+- name: brand_rollup
+  targets:
+  - local.duckdb.youtube_filtered.brand_rollup
+- name: total_minutes
+  targets:
+  - local.duckdb.youtube_filtered.total_minutes
+- name: month
+  targets:
+  - local.duckdb.youtube_filtered.month
+- name: video_title
+  targets:
+  - local.duckdb.youtube_filtered.video_title
+- name: total_views
+  targets:
+  - local.duckdb.youtube_filtered.total_views
+- name: channel_name
+  targets:
+  - local.duckdb.youtube_filtered.channel_name

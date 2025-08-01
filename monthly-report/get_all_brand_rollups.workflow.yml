@@ -1,0 +1,20 @@
+tasks:
+  - name: get_all_brand_rollups
+    type: agent
+    agent_ref: sql-generator.agent.yml
+    prompt: |
+      Get all distinct brand_rollup values ordered by sum of total_views.
+    cache:
+      enabled: true
+      path: outputs/cache/distinct_brand_rollups.sql
+
+  - name: execute_all_brand_rollups
+    type: execute_sql
+    sql_file: outputs/cache/distinct_brand_rollups.sql
+    database: local
+
+tests:
+  - type: consistency
+    n: 10
+    task_ref: execute_all_brand_rollups
+    task_description: Get all brand rollups.

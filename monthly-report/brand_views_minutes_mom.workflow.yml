@@ -1,0 +1,53 @@
+description: "For {{ brand_rollup }}, gets views, minutes, month-over-month values for that brand for January 2025."
+variables:
+  brand_rollup: "Anisopodal"
+
+retrieval:
+  exclude:
+  - how many more views did Cushat get than Downhill in December 2024
+
+tasks:
+  # Brand-level content: Views, minutes, month-over-month values
+  - name: views_minutes_mom
+    type: agent
+    agent_ref: sql-generator.agent.yml
+    prompt: |
+      Generate a query that calculates views, minutes, month-over-month (MoM) views, and month-over-month minutes for the month of January 2025.
+      To do the filter for the month, do the calculation first, then add the where clause in the surrounding subquery.
+      Return only values for brand_rollup = '{{ brand_rollup }}'.
+      Round all of the results to two decimal places using ROUND(x, 2).
+    cache:
+      enabled: true
+      path: outputs/cache/brands/brand_views_minutes_mom_{{ brand_rollup }}.sql
+
+  - name: execute_views_minutes_mom
+    type: execute_sql
+    sql_query: "{{views_minutes_mom}}"
+    database: local
+  - name: explain_views_minutes_mom
+    type: agent
+    agent_ref: report-aggregator.agent.yml
+    prompt: |
+      Use the data provided to fill in the following report (adjust the phrasing as needed):
+      The {{brand_rollup}} brand rollup brought in __B views and __B minutes in January 2025 - up +__% and +__% MoM, respectively.
+
+      (MoM stands for month-over-month)
+      Format large numbers as follows:
+
+      ≥1B: Use 'B' suffix with one decimal place (3000000000 → 3.0B)
+      ≥1M to <1B: Use 'M' suffix with one decimal place (314981451 → 314M)
+      ≥1K to <1M: Use 'K' suffix with one decimal place (4123 → 4.1K)
+      <1K: Show raw number"
+
+      Data:
+      {{ execute_views_minutes_mom }}
+  - name: brand_level_formatter
+    type: formatter
+    template: |
+      # **{{ brand_rollup }}**
+      {{explain_views_minutes_mom}}
+
+tests:
+  - type: consistency
+    task_ref: explain_views_minutes_mom
+    n: 5

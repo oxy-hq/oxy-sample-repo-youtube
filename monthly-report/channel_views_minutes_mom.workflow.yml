@@ -1,0 +1,54 @@
+description: "Get views, minutes, month-over-month data at the channel level for January 2025"
+variables:
+  channel: "Abrico"
+
+tasks:
+  - name: views_minutes_mom_channel_level
+    type: agent
+    agent_ref: sql-generator.agent.yml
+    prompt: |
+      Generate a query that calculates views, minutes, month-over-month (MoM) views, and month-over-month minutes for the month of January 2025.
+      To do the filter for the month, do the calculation first, then add the where clause in the surrounding subquery.
+      Return only values for channel_name = "{{ channel }}".
+      Round all of the results to two decimal places using ROUND(x, 2).
+    cache:
+      enabled: true
+      path: outputs/cache/channels/channel_views_minutes_mom_{{ channel }}.sql
+  - name: execute_views_minutes_mom_channel_level
+    type: execute_sql
+    sql_query: "{{views_minutes_mom_channel_level}}"
+    database: local
+  - name: explain_views_minutes_mom_channel_level
+    type: agent
+    agent_ref: report-aggregator.agent.yml
+    prompt: |
+      Use the data provided to fill in the following sentence:
+      The {{channel}} channel was [up/down] __% for views (__ views) and __% for minutes (__ minutes), respectively.
+
+      (MoM stands for month-over-month)
+      Format large numbers as follows:
+
+      ≥1B: Use 'B' suffix with one decimal place (3000000000 → 3.0B)
+      ≥1M to <1B: Use 'M' suffix with one decimal place (314981451 → 314M)
+      ≥1K to <1M: Use 'K' suffix with one decimal place (4123 → 4.1K)
+      <1K: Show raw number
+
+      Month-over-month changes are expressed as a decimal representing fractional change relative to zero, where:
+
+      Positive values indicate growth (e.g., 0.25 means views increased by 25%)
+      This value is calculated as (current month views ÷ previous month views) - 1
+      Negative values indicate decline (e.g., -0.15 means views decreased by 15%)
+
+      Data:
+      {{ execute_views_minutes_mom_channel_level }}
+  - name: channel_level_formatter
+    type: formatter
+    template: |
+      ### **{{ channel }}**
+      {{explain_views_minutes_mom_channel_level}}
+
+tests:
+  - type: consistency
+    task_ref: explain_views_minutes_mom_channel_level
+    task_description: Calculate views, minutes (totals and month-over-month) for the month of January 2025 for channel "{{ channel }}".
+    n: 30

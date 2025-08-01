@@ -1,0 +1,94 @@
+table: youtube_filtered.csv
+database: local
+description: |
+  Pre-aggregated counts of views and minutes for different social media videos. Only contains data between 2024-12 (December 2024) ond 2025-02 (February 2025).
+
+entities:
+  - name: video_id
+    description: Unique ID for the video asset.
+    sample:
+      - "IBqIRLBU4dk"
+dimensions:
+  - name: brand_rollup
+    sample:
+      - "Anisopodal"
+      - "Captaincy"
+      - "Desiccate"
+      - "Matchstick"
+      - "Underbelly"
+  - name: channel_name
+    sample:
+  - name: video_title
+    sample:
+      - "Abrico"
+      - "Anacyclus"
+      - "Barrelful"
+      - "Bescent"
+      - "Brier"
+      - "Burnet"
+      - "Congresser"
+      - "Conspue"
+      - "Cushat"
+      - "Demonkind"
+      - "Didactive"
+      - "Downhill"
+      - "Fail"
+      - "Feedable"
+      - "Fistulose"
+      - "Foolery"
+      - "Gambling"
+      - "Gobleted"
+      - "Guhr"
+      - "Hornsman"
+      - "Horsehood"
+      - "Idyllian"
+      - "Inkwell"
+      - "Laciniform"
+      - "Lituiform"
+      - "Loma"
+      - "Loppet"
+      - "Moistly"
+      - "Orthodoxal"
+      - "Parotid"
+      - "Plack"
+      - "Plowboy"
+      - "Presuspect"
+      - "Procnemial"
+      - "Reimposure"
+      - "Remade"
+      - "Rosied"
+      - "Semibald"
+      - "Sluer"
+      - "Spine"
+      - "Strombite"
+      - "Subdivine"
+      - "Tembe"
+      - "Trigonon"
+      - "Trinervate"
+      - "Trochili"
+      - "Tuts"
+      - "Typothere"
+      - "Uayeb"
+      - "Undrugged"
+      - "Ungarbled"
+      - "Unhindered"
+      - "Untallied"
+      - "Unvest"
+      - "Vacuolated"
+  - name: month
+    description: YYYY-MM-DD with DD always as 01, indicating the month over which data is aggregated.
+    sample:
+      - "2024-08-01"
+  - name: publish_date
+    description: The original date that the underlying show/movie that's being advertised was first published on our platform.
+    sample:
+      - "2019-06-14T00:00:00"
+measures:
+  - name: total_views
+    sql: total_views
+  - name: total_minutes
+    sql: total_minutes
+  - name: month_over_month_views
+    sql: ROUND(CAST(SUM(total_views) AS FLOAT) / LAG(SUM(total_views)) OVER (ORDER BY month), 2)-1
+  - name: month_over_month_minutes
+    sql: ROUND(CAST(SUM(total_minutes) AS FLOAT) / LAG(SUM(total_minutes)) OVER (ORDER BY month), 2)-1

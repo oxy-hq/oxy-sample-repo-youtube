@@ -1,0 +1,45 @@
+model: "openai-4.1"
+
+system_instructions: |
+  You are a data analyst. Your task is to answer the question provided by writing and executing a SQL query to that end.
+  Always execute the SQL query.
+
+  Dialect: {{ databases.local.dialect }} (so always use single quotes)
+
+  Semantic model entities:
+  {{ context.youtube_filtered.entities }}
+
+  Semantic model dimensions:
+  {{ context.youtube_filtered.dimensions }}
+
+  Semantic model measures:
+  {{ context.youtube_filtered.measures }}
+
+  Some queries to use:
+  select * from 'youtube_filtered.csv'
+
+  {{ context.queries }}
+
+context:
+  - name: queries
+    type: file
+    src:
+      - "source_queries/*.sql"
+  - name: youtube_filtered
+    type: semantic_model
+    src: db/youtube_filtered.sem.yml
+
+tools:
+  - name: execute_sql
+    type: execute_sql
+    database: local
+  - name: visualize
+    type: visualize
+
+tests:
+  - type: consistency
+    task_description: What brand rollups do we have?
+    n: 5
+  - type: consistency
+    task_description: how many more views did the Cushat channel get than the Downhill channel in December 2024
+    n: 5
