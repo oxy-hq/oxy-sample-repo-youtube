@@ -1,4 +1,4 @@
-/* Calculates total counts and MoM values for views and minutes for brand_rollup Nick Jr.
+/* Calculates total counts and MoM values for views and minutes for brand_rollup Anisopodal
  * The nested query is required, otherwise the filtering doesn't work. */
 SELECT *
 FROM (

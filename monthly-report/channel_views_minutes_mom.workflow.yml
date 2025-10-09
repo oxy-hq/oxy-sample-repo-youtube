@@ -1,6 +1,9 @@
 description: "Get views, minutes, month-over-month data at the channel level for January 2025"
 variables:
   channel: "Abrico"
+retrieval:
+  include:
+    - how many views did the abrico channel have in Jan?
 
 tasks:
   - name: views_minutes_mom_channel_level
